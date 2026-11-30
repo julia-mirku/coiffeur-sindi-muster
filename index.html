@@ -19,7 +19,7 @@
 <meta property="og:locale" content="de_CH">
 <meta name="twitter:card" content="summary_large_image">
 <script>
-(function(){var h=document.documentElement;h.setAttribute('data-theme','dark');h.classList.add('js');try{if(/[?&]v=new(&|$)/.test(location.search))h.classList.add('v-new');}catch(e){}})();
+(function(){var h=document.documentElement;h.setAttribute('data-theme','dark');h.classList.add('js');h.classList.add('v-new');})();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -818,12 +818,7 @@ html body .gx-team,html body .gx-info{padding-top:40px;padding-bottom:40px}
 @media (min-width:900px){html body .hero .wrap{padding-bottom:24px;min-height:0}}
 @media (max-width:899px){html body .hero .wrap{gap:14px}html body .cuts{padding:24px 0 22px}html body .voices{padding:24px 0}html body .gx-team,html body .gx-info{padding-top:24px;padding-bottom:24px}}
 
-/* ===== OLD / NEW (Julia 29.11: «все принимаем, но с переключателем») – NEW-Elemente tragen .nv ===== */
-html:not(.v-new) .nv{display:none!important}
-.vsw{position:fixed;right:12px;bottom:12px;z-index:90;display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(17,26,36,.94);border:1px solid rgba(207,169,92,.65);box-shadow:0 8px 22px -10px rgba(0,0,0,.75);font:600 12px/1 "IBM Plex Mono",ui-monospace,Menlo,monospace;letter-spacing:.08em}
-.vsw button{min-width:54px;min-height:34px;border:0;border-radius:999px;background:none;color:#C9D1D9;cursor:pointer;font:inherit;letter-spacing:inherit;transition:background-color .2s ease,color .2s ease}
-.vsw button[aria-pressed="true"]{background:#CFA95C;color:#111A24}
-@media (hover:hover) and (pointer:fine){.vsw button:hover:not([aria-pressed="true"]){color:#fff;background:rgba(207,169,92,.2)}}
+/* Julia 30.11: «Оставляем новую версию везде» – nur NEW, ohne Umschalter */
 /* 1 Jetzt offen auf dem Bon */
 .t-now{margin:8px 0 0;text-align:center;font-weight:600;font-size:12.5px;color:var(--paper-ink);letter-spacing:.02em}
 .t-now i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#2F7448;margin-right:7px;vertical-align:1px;box-shadow:0 0 0 3px rgba(47,116,72,.18)}
@@ -1136,13 +1131,8 @@ html.v-new .plist li.sel .p{font-weight:700}
     ph.forEach(function(p){io2.observe(p);});}
 })();
 </script>
-<div class="vsw" role="group" aria-label="Version vergleichen"><button type="button" data-v="old">OLD</button><button type="button" data-v="new">NEW</button></div>
 <script>
-(function(){var h=document.documentElement,bs=[].slice.call(document.querySelectorAll('.vsw button'));
-  function paint(){var n=h.classList.contains('v-new');bs.forEach(function(b){b.setAttribute('aria-pressed',(b.getAttribute('data-v')==='new')===n?'true':'false');});}
-  bs.forEach(function(b){b.addEventListener('click',function(){var n=b.getAttribute('data-v')==='new';h.classList.toggle('v-new',n);paint();
-    try{var u=new URL(location.href);if(n)u.searchParams.set('v','new');else u.searchParams.delete('v');history.replaceState(null,'',u.toString());}catch(e){}});});
-  paint();
+(function(){var h=document.documentElement;
   /* 1 Jetzt offen */
   var st=document.getElementById('status'),tn=document.getElementById('t-now');if(st&&tn&&st.classList.contains('is-open'))tn.hidden=false;
   /* 3 Mehrere Leistungen, Total; + fügt hinzu, − nimmt wieder weg */
