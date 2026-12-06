@@ -859,6 +859,11 @@ html body .hero::before{background:none}
 @media (min-width:900px){html body .hero-bg{
   -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 42%,transparent 100%),linear-gradient(0deg,transparent 0%,#000 24%);-webkit-mask-composite:source-in;
   mask-image:linear-gradient(90deg,#000 0%,#000 42%,transparent 100%),linear-gradient(0deg,transparent 0%,#000 24%);mask-composite:intersect}}
+/* Julia 06.12: Übergang «Unsere Arbeiten» → «Was Kunden sagen» weich (Verlauf ca. 200 px), Faktur läuft durch */
+html body .voices{position:relative;isolation:isolate;background:transparent}
+html body .voices::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(60% 80% at 85% 0%,var(--gold-soft),transparent 70%),linear-gradient(rgba(36,52,68,.3),rgba(36,52,68,.3));
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 200px);mask-image:linear-gradient(180deg,transparent 0,#000 200px)}
 </style>
 <style id="jr-link-css">[data-jr]{cursor:pointer;pointer-events:auto!important}.jr-link{color:inherit;font:inherit;text-decoration:none;cursor:pointer}.jr-link:hover,.jr-link:focus-visible{text-decoration:underline;text-underline-offset:2px}</style>
 <style>/* volle Zeile auch am Telefon 02-12 */.mk-hinweis .mk-lang{display:inline!important}.mk-hinweis .mk-kurz{display:none!important}</style><style id="bar-font">/* 04.12: Leiste in der Schrift der Seite */html body .mk-hinweis:not(#zz){font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}</style>
